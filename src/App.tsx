@@ -7,17 +7,13 @@ import StatsDisplay from './components/StatsDisplay/StatsDisplay'
 
 
 function App() {
-  const [text, setText] = useState("initalValue")
-  const handleChange = (event: string) => {
-    const newText = event;
-
-    setText(newText);
-  }
+  const [text, setText] = useState("")
   return (
-    <>
-      <TextInput onTextChange={handleChange} />
-      <StatsDisplay />
-    </>
+    <div style={{ padding: '20px' }}>
+      <TextInput onTextChange={(val) => setText(val)} />
+      <hr />
+      <StatsDisplay text={text} />
+    </div>
   )
 }
 

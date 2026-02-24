@@ -1,14 +1,16 @@
-import React from "react";
-import type { StatsDisplayProps } from "../../types";
 
-export default function StatsDisplay({text}) {
+export default function StatsDisplay({ text } : { text: string}) {
+
+  const charCount = text.length;
+  const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+  const readingTime = (wordCount / 200).toFixed(1);
   return (
-    <>
-      <h1>StatsDisplay</h1>
-      <p>{text.length}</p>
-      <p>{text.split(" ").length}</p>
-      <p>{text.split(" ").length / 3}.toFixed(1)</p>
+    <div style={{ marginTop: '20px', border: '1px solid #ccc', padding: '10px'}}>
+      <h1>Stats Display</h1>
+      <p>Characters: {charCount}</p>
+      <p>Words: {wordCount}</p>
+      <p>Reading Time: {readingTime} minutes</p>
       
-    </>
+    </div>
   );
 }
